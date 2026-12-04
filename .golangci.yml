@@ -49,6 +49,10 @@ linters:
           - staticcheck
         path: pkg/ctlog/config.go
         text: SA1019
+      - linters:
+          - staticcheck
+        path: tools/tuf/pkg/repo/repo.go
+        text: 'SA1019: github.com/theupdateframework/go-tuf is deprecated'
     paths:
       - third_party/.*
       - builtin$

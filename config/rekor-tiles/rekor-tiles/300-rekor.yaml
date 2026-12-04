@@ -19,7 +19,7 @@ spec:
       serviceAccountName: rekor
       containers:
       - name: rekor-tiles-posix
-        image: ghcr.io/sigstore/rekor-tiles/posix:v2.4.7@sha256:794faeab38c604f69653d588cdd57a266905cc32f779774c83926880c6f8120d
+        image: ghcr.io/sigstore/rekor-tiles/posix:v2.4.8@sha256:5488ebfb391012c030e30d8ff167b87124078a53befb62ed366dd02a5331704f
         ports:
         - containerPort: 3000
         args: [

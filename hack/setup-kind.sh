@@ -344,19 +344,28 @@ function resource_blaster() {
     | grep -v '^{}$'
 }
 
+function wait_for_knative() {
+  local deployments deployment
+  deployments=$(kubectl get deploy --namespace knative-serving -oname)
+  for deployment in $deployments; do
+    kubectl rollout status --timeout 5m --namespace knative-serving "$deployment"
+  done
+}
+
 resource_blaster serving serving-crds.yaml | kubectl apply -f -
 sleep 10 # Avoid the race creating CRDs then instantiating them...
 resource_blaster serving serving-core.yaml | kubectl apply -f -
+
+# Kourier installation needs the Knative Serving webhook to be ready.
+wait_for_knative
 resource_blaster net-kourier kourier.yaml | kubectl apply -f -
 kubectl patch configmap/config-network \
   --namespace knative-serving \
   --type merge \
   --patch '{"data":{"ingress.class":"kourier.ingress.networking.knative.dev"}}'
 
-# Wait for Knative to be ready (or webhook will reject SaaS)
-for x in $(kubectl get deploy --namespace knative-serving -oname); do
-  kubectl rollout status --timeout 5m --namespace knative-serving "$x"
-done
+# Wait for the deployments added by Kourier as well.
+wait_for_knative
 
 # Enable the features we need that are currently feature-flagged in Knative.
 # We do this last to ensure the webhook is up.

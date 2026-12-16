@@ -46,21 +46,10 @@ jobs:
     - name: Install ko
       uses: ko-build/setup-ko@61b4d1d396f5b2e7d6bb6fefdce3dc38d1a13445 # v0.10
 
-    - name: Determine GoReleaser distribution
-      id: goreleaser_dist
-      run: |
-        if [ -n "${GORELEASER_KEY}" ]; then
-          echo "distribution=goreleaser-pro" >> "$GITHUB_OUTPUT"
-        else
-          echo "distribution=goreleaser" >> "$GITHUB_OUTPUT"
-        fi
-      env:
-        GORELEASER_KEY: ${{ secrets.GORELEASER_KEY }}
-
     - name: Install GoReleaser
       uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
       with:
-        distribution: ${{ steps.goreleaser_dist.outputs.distribution }}
+        distribution: goreleaser-pro
         version: '~> v2'
         install-only: true
 

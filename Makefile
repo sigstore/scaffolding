@@ -63,6 +63,12 @@ ko-resolve-testdata:
 sign-test-images:
 	GIT_HASH=$(GIT_HASH) GIT_VERSION=$(GIT_TAG) ARTIFACT=testimagerefs ./scripts/sign-release-images.sh
 
+.PHONY: check-release-images
+check-release-images:
+	set -e; for f in testimagerefs $(patsubst %,imagerefs-%,$(ko_artifacts) trillian_log_server trillian_log_server-batched-queue trillian_log_signer trillian_log_signer-batched-queue gcp_omniwitness); do \
+		test -s "$$f" || { echo "Missing or empty $$f"; exit 1; }; \
+	done
+
 .PHONY: sign-release-images
 sign-release-images: sign-test-images
 	set -e; for artifact in $(ko_artifacts) trillian_log_server trillian_log_server-batched-queue trillian_log_signer trillian_log_signer-batched-queue gcp_omniwitness; do \

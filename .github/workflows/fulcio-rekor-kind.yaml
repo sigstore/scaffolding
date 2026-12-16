@@ -44,7 +44,6 @@ jobs:
       GO111MODULE: on
       GOFLAGS: -ldflags=-s -ldflags=-w
       KO_DOCKER_REPO: registry.local:5000/knative
-      KOCACHE: /home/runner/ko
 
     steps:
     - name: Check out our repo
@@ -70,7 +69,6 @@ jobs:
         path: |
           ~/go/pkg/mod
           ~/.cache/go-build
-          ${{ env.KOCACHE }}
         key: ${{ runner.os }}-go-${{ matrix.go-version }}-${{ hashFiles('**/go.sum') }}
         restore-keys: |
           ${{ runner.os }}-go-${{ matrix.go-version }}-

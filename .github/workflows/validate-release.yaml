@@ -1,0 +1,77 @@
+name: Validate Release
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: validate-release-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  validate-release:
+    name: Validate Release
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    env:
+      GOPATH: ${{ github.workspace }}
+      GO111MODULE: on
+      KO_DOCKER_REPO: registry.local:5000/scaffolding
+      KO_PLATFORM: linux/amd64
+      KO_EXTRA_FLAGS: --insecure-registry --sbom=none
+
+    steps:
+    - name: Check out code onto GOPATH
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 1
+        path: ./src/github.com/${{ github.repository }}
+        persist-credentials: false
+
+    - uses: chainguard-dev/actions/setup-mirror@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: ./src/github.com/${{ github.repository }}/go.work
+        check-latest: true
+        cache: false
+
+    - name: Install ko
+      uses: ko-build/setup-ko@61b4d1d396f5b2e7d6bb6fefdce3dc38d1a13445 # v0.10
+
+    - name: Install GoReleaser
+      uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+      with:
+        distribution: goreleaser-pro
+        version: '~> v2'
+        install-only: true
+
+    - name: Start local registry for ko build
+      run: |
+        docker run -d -p "127.0.0.1:5000:5000" --name registry.local \
+          -e REGISTRY_HTTP_ADDR=0.0.0.0:5000 registry:2
+        if ! grep -q "registry.local" /etc/hosts; then
+          echo "127.0.0.1 registry.local" | sudo tee -a /etc/hosts
+        fi
+
+    - name: Validate GoReleaser config
+      working-directory: ./src/github.com/${{ github.repository }}
+      run: goreleaser check
+      env:
+        GORELEASER_KEY: ${{ secrets.GORELEASER_KEY }}
+
+    - name: Run GoReleaser snapshot
+      working-directory: ./src/github.com/${{ github.repository }}
+      run: goreleaser release --clean --snapshot --timeout 120m
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GORELEASER_KEY: ${{ secrets.GORELEASER_KEY }}

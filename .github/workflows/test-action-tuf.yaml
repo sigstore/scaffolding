@@ -111,6 +111,8 @@ jobs:
       KO_DOCKER_REPO: registry.local:5000/knative
 
     steps:
+    - uses: chainguard-dev/actions/setup-mirror@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+
     - name: Checkout the current action
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:

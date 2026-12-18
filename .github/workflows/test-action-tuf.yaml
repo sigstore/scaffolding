@@ -37,7 +37,7 @@ jobs:
         path: ./src/github.com/sigstore/scaffolding
         persist-credentials: false
 
-    - uses: chainguard-dev/actions/setup-mirror@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+    - uses: chainguard-dev/actions/setup-mirror@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
 
     - name: Set up Go
       uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -111,7 +111,7 @@ jobs:
       KO_DOCKER_REPO: registry.local:5000/knative
 
     steps:
-    - uses: chainguard-dev/actions/setup-mirror@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+    - uses: chainguard-dev/actions/setup-mirror@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
 
     - name: Checkout the current action
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -243,4 +243,4 @@ jobs:
 
     - name: Collect diagnostics
       if: ${{ failure() }}
-      uses: chainguard-dev/actions/kind-diag@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+      uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6

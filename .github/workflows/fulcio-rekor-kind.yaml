@@ -52,7 +52,7 @@ jobs:
         path: ./src/github.com/sigstore/scaffolding
         persist-credentials: false
 
-    - uses: chainguard-dev/actions/setup-mirror@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+    - uses: chainguard-dev/actions/setup-mirror@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
     # https://github.com/mvdan/github-actions-golang#how-do-i-set-up-caching-between-builds
 
     - name: Set up Go
@@ -110,7 +110,7 @@ jobs:
         cosign-release: v3.1.3
 
     - name: Setup Cluster
-      uses: chainguard-dev/actions/setup-kind@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+      uses: chainguard-dev/actions/setup-kind@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
       id: kind
       with:
         k8s-version: ${{ matrix.k8s-version }}
@@ -119,7 +119,7 @@ jobs:
         service-account-issuer: https://kubernetes.default.svc.cluster.local
 
     - name: Setup Knative
-      uses: chainguard-dev/actions/setup-knative@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+      uses: chainguard-dev/actions/setup-knative@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
       with:
         version: "1.22.x"
         serving-features: >
@@ -310,6 +310,6 @@ jobs:
 
     - name: Collect diagnostics
       if: ${{ failure() }}
-      uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+      uses: chainguard-dev/actions/kind-diag@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
       with:
         artifact-name: logs.${{ matrix.k8s-version }}

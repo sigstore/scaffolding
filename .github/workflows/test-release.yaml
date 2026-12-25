@@ -37,7 +37,7 @@ jobs:
         path: ./src/github.com/sigstore/scaffolding
         persist-credentials: false
 
-    - uses: chainguard-dev/actions/setup-mirror@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+    - uses: chainguard-dev/actions/setup-mirror@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
 
     - name: Set up Go
       uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -110,7 +110,7 @@ jobs:
       KO_DOCKER_REPO: registry.local:5000/knative
 
     steps:
-    - uses: chainguard-dev/actions/setup-mirror@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+    - uses: chainguard-dev/actions/setup-mirror@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
 
     - name: Download mock release
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -139,7 +139,7 @@ jobs:
     - uses: ko-build/setup-ko@61b4d1d396f5b2e7d6bb6fefdce3dc38d1a13445 # v0.10
 
     - name: Setup Cluster
-      uses: chainguard-dev/actions/setup-kind@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+      uses: chainguard-dev/actions/setup-kind@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
       id: kind
       with:
         k8s-version: ${{ matrix.k8s-version }}
@@ -154,7 +154,7 @@ jobs:
         docker restart "${REG_CONTAINER}"
 
     - name: Setup Knative
-      uses: chainguard-dev/actions/setup-knative@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+      uses: chainguard-dev/actions/setup-knative@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
       with:
         version: "1.18.x"
         serving-features: >
@@ -282,4 +282,4 @@ jobs:
 
     - name: Collect diagnostics
       if: ${{ failure() }}
-      uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+      uses: chainguard-dev/actions/kind-diag@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7

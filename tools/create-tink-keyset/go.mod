@@ -3,7 +3,7 @@ module github.com/sigstore/scaffolding/tools/create-tink-keyset
 go 1.27.3
 
 require (
-	github.com/sigstore/rekor-tiles/v2 v2.4.11
+	github.com/sigstore/rekor-tiles/v2 v2.4.12
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/tink-crypto/tink-go-gcpkms/v2 v2.4.1-0.20261104184735-7bea37c88b28
